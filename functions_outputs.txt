@@ -1,0 +1,23 @@
+The one you'll use most: get_chain
+
+It gives you all the options for one day and one expiry, already cleaned
+
+
+
+This prints a summary with the expiry, spot, forward, rates and number of options. Then you pick what you need:
+
+Type this	You get	Use it for
+ch.calls, ch.puts	Tables, one row per strike	Looking up prices and Greeks
+ch.pairs	Call and put side by side at each strike	Put-call parity
+ch.otm	Only out-of-the-money options	Plotting the smile
+ch.spot, ch.forward	Index level and forward	Every project
+ch.r, ch.q, ch.T	Rate, dividend yield, years to expiry	Black-Scholes inputs
+The other functions
+Function	Question it answers	Project
+get_spot("SPX", start, end)	Where did the index close?	2, 5, 6
+get_expiries("SPX", date)	Which expiries could I choose that day?	1, 3
+get_iv_history("SPX", start, end, days=30)	How did ATM implied vol move over time?	2
+get_contract("SPX", optionid, start, end)	What happened to this one option each day?	4, 5
+get_options("SPX", start, end, min_dte, max_dte)	Can I have every option over many days?	6
+
+get_rate and get_div_yield also exist, but get_chain already calls them for you.
